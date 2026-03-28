@@ -143,6 +143,7 @@ class GoogleMap extends StatefulWidget {
     this.onCameraIdle,
     this.onTap,
     this.onLongPress,
+    this.onPointOfInterestTap,
     this.markerType = GoogleMapMarkerType.marker,
     this.colorScheme,
     String? mapId,
@@ -307,6 +308,13 @@ class GoogleMap extends StatefulWidget {
 
   /// Called every time a [GoogleMap] is long pressed.
   final ArgumentCallback<LatLng>? onLongPress;
+
+  /// Called every time a [PointOfInterest] is tapped.
+  ///
+  /// The callback receives a [PointOfInterest] with the tapped POI's
+  /// [PointOfInterest.placeId], [PointOfInterest.name], and
+  /// [PointOfInterest.position].
+  final ArgumentCallback<PointOfInterest>? onPointOfInterestTap;
 
   /// True if a "My Location" layer should be shown on the map.
   ///
@@ -725,6 +733,14 @@ class _GoogleMapState extends State<GoogleMap> {
     final ArgumentCallback<LatLng>? onLongPress = widget.onLongPress;
     if (onLongPress != null) {
       onLongPress(position);
+    }
+  }
+
+  void onPointOfInterestTap(PointOfInterest poi) {
+    final ArgumentCallback<PointOfInterest>? onPointOfInterestTap =
+        widget.onPointOfInterestTap;
+    if (onPointOfInterestTap != null) {
+      onPointOfInterestTap(poi);
     }
   }
 

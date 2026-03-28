@@ -214,6 +214,11 @@ class GoogleMapsFlutterAndroid extends GoogleMapsFlutterPlatform {
   }
 
   @override
+  Stream<MapPointOfInterestTapEvent> onPointOfInterestTap({required int mapId}) {
+    return _events(mapId).whereType<MapPointOfInterestTapEvent>();
+  }
+
+  @override
   Stream<MapTapEvent> onTap({required int mapId}) {
     return _events(mapId).whereType<MapTapEvent>();
   }
@@ -1315,6 +1320,20 @@ class HostMapMessageHandler implements MapsCallbackApi {
   void onGroundOverlayTap(String groundOverlayId) {
     streamController.add(
       GroundOverlayTapEvent(mapId, GroundOverlayId(groundOverlayId)),
+    );
+  }
+
+  @override
+  void onPointOfInterestTap(PlatformPointOfInterest pointOfInterest) {
+    streamController.add(
+      MapPointOfInterestTapEvent(
+        mapId,
+        PointOfInterest(
+          placeId: PointOfInterestId(pointOfInterest.placeId),
+          name: pointOfInterest.name,
+          position: _latLngFromPlatformLatLng(pointOfInterest.position),
+        ),
+      ),
     );
   }
 

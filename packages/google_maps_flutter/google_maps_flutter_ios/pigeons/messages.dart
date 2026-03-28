@@ -391,6 +391,19 @@ class PlatformCameraTargetBounds {
   final PlatformLatLngBounds? bounds;
 }
 
+/// Pigeon equivalent of PointOfInterest from the platform interface.
+class PlatformPointOfInterest {
+  PlatformPointOfInterest({
+    required this.placeId,
+    required this.name,
+    required this.position,
+  });
+
+  final String placeId;
+  final String name;
+  final PlatformLatLng position;
+}
+
 /// Pigeon equivalent of the GroundOverlay class.
 class PlatformGroundOverlay {
   PlatformGroundOverlay({
@@ -862,6 +875,10 @@ abstract class MapsCallbackApi {
   /// Called when a ground overlay is tapped.
   @ObjCSelector('didTapGroundOverlayWithIdentifier:')
   void onGroundOverlayTap(String groundOverlayId);
+
+  /// Called when a point of interest is tapped.
+  @ObjCSelector('didTapPointOfInterest:')
+  void onPointOfInterestTap(PlatformPointOfInterest pointOfInterest);
 
   /// Called to get data for a map tile.
   @async

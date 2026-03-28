@@ -210,6 +210,12 @@
                                                }];
 }
 
+- (void)didTapPointOfInterest:(FGMPlatformPointOfInterest *)pointOfInterest {
+  [self.callbackHandler didTapPointOfInterest:pointOfInterest
+                                   completion:^(FlutterError *_){
+                                   }];
+}
+
 @end
 
 #pragma mark -
@@ -564,6 +570,17 @@
 
 - (void)mapView:(GMSMapView *)mapView didLongPressAtCoordinate:(CLLocationCoordinate2D)coordinate {
   [self.mapEventHandler didLongPressAtPosition:FGMGetPigeonLatLngForCoordinate(coordinate)];
+}
+
+- (void)mapView:(GMSMapView *)mapView
+    didTapPOIWithPlaceID:(NSString *)placeID
+                    name:(NSString *)name
+                location:(CLLocationCoordinate2D)location {
+  FGMPlatformPointOfInterest *poi = [FGMPlatformPointOfInterest
+      makeWithPlaceId:placeID
+                 name:name
+             position:FGMGetPigeonLatLngForCoordinate(location)];
+  [self.mapEventHandler didTapPointOfInterest:poi];
 }
 
 - (void)interpretMapConfiguration:(FGMPlatformMapConfiguration *)config {

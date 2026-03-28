@@ -133,6 +133,15 @@ class GoogleMapController {
           .onClusterTap(mapId: mapId)
           .listen((ClusterTapEvent e) => _googleMapState.onClusterTap(e.value)),
     );
+    _streamSubscriptions.add(
+      GoogleMapsFlutterPlatform.instance
+          .onPointOfInterestTap(mapId: mapId)
+          .listen(
+            (MapPointOfInterestTapEvent e) =>
+                _googleMapState.onPointOfInterestTap(e.value),
+          ),
+    );
+
   }
 
   /// Updates configuration options of the map user interface.

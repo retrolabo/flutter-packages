@@ -176,6 +176,16 @@ class MapLongPressEvent extends _PositionedMapEvent<void> {
   MapLongPressEvent(int mapId, LatLng position) : super(mapId, position, null);
 }
 
+/// An event fired when a [PointOfInterest] is tapped.
+class MapPointOfInterestTapEvent extends MapEvent<PointOfInterest> {
+  /// Build a MapPointOfInterestTap Event triggered from the map represented by `mapId`.
+  ///
+  /// The `value` of this event is a [PointOfInterest] representing the tapped POI,
+  /// including its [PointOfInterest.placeId], [PointOfInterest.name], and
+  /// [PointOfInterest.position].
+  MapPointOfInterestTapEvent(super.mapId, super.poi);
+}
+
 /// An event fired when a cluster icon managed by [ClusterManager] is tapped.
 class ClusterTapEvent extends MapEvent<Cluster> {
   /// Build a ClusterTapEvent Event triggered from the map represented by `mapId`.

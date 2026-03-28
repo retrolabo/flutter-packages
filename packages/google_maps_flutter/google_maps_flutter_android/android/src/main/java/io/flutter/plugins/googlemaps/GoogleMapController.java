@@ -38,6 +38,7 @@ import com.google.android.gms.maps.model.LatLngBounds;
 import com.google.android.gms.maps.model.MapCapabilities;
 import com.google.android.gms.maps.model.MapStyleOptions;
 import com.google.android.gms.maps.model.Marker;
+import com.google.android.gms.maps.model.PointOfInterest;
 import com.google.android.gms.maps.model.Polygon;
 import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.TileOverlay;
@@ -313,6 +314,17 @@ class GoogleMapController
   }
 
   @Override
+  public void onPoiClick(@NonNull PointOfInterest poi) {
+    Messages.PlatformPointOfInterest platformPoi =
+        new Messages.PlatformPointOfInterest.Builder()
+            .setPlaceId(poi.placeId)
+            .setName(poi.name)
+            .setPosition(Convert.latLngToPigeon(poi.latLng))
+            .build();
+    flutterApi.onPointOfInterestTap(platformPoi, new NoOpVoidResult());
+  }
+
+  @Override
   public void onMapClick(@NonNull LatLng latLng) {
     flutterApi.onTap(Convert.latLngToPigeon(latLng), new NoOpVoidResult());
   }
@@ -420,6 +432,7 @@ class GoogleMapController
     googleMap.setOnMapClickListener(listener);
     googleMap.setOnMapLongClickListener(listener);
     googleMap.setOnGroundOverlayClickListener(listener);
+    googleMap.setOnPoiClickListener(listener);
   }
 
   @VisibleForTesting

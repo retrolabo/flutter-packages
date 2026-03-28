@@ -62,6 +62,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// Called when a ground overlay is tapped.
 - (void)didTapGroundOverlayWithIdentifier:(NSString *)groundOverlayId;
 
+/// Called when a point of interest is tapped.
+- (void)didTapPointOfInterest:(FGMPlatformPointOfInterest *)pointOfInterest;
+
 @end
 
 NS_ASSUME_NONNULL_END

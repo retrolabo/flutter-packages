@@ -173,6 +173,11 @@ class MethodChannelGoogleMapsFlutter extends GoogleMapsFlutterPlatform {
     return _events(mapId).whereType<ClusterTapEvent>();
   }
 
+  @override
+  Stream<MapPointOfInterestTapEvent> onPointOfInterestTap({required int mapId}) {
+    return _events(mapId).whereType<MapPointOfInterestTapEvent>();
+  }
+
   Future<dynamic> _handleMethodCall(MethodCall call, int mapId) async {
     switch (call.method) {
       case 'camera#onMoveStarted':
@@ -302,6 +307,19 @@ class MethodChannelGoogleMapsFlutter extends GoogleMapsFlutterPlatform {
               markerIds,
               position: position,
               bounds: bounds,
+            ),
+          ),
+        );
+      case 'map#onPointOfInterestTap':
+        final Map<String, Object?> arguments = _getArgumentDictionary(call);
+        _mapEventStreamController.add(
+          MapPointOfInterestTapEvent(
+            mapId,
+            PointOfInterest(
+              placeId: PointOfInterestId(arguments['placeId']! as String),
+              name: arguments['name'] as String? ?? '',
+              position:
+                  LatLng.fromJson(arguments['position']) ?? const LatLng(0, 0),
             ),
           ),
         );
